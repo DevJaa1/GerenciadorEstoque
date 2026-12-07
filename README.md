@@ -143,7 +143,7 @@ Esta seção apresenta as principais decisões arquiteturais e técnicas adotada
 ### 1. Clonar o repositório
 
 ```bash
-git clone URL_DO_REPOSITORIO
+git clone https://github.com/DevJaa1/GerenciadorEstoque.git
 ```
 
 ### 2. Acessar o diretório
