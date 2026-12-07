@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockSys - Movimentações</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/produtosstyle.css">
+</head>
+<body>
+    <aside class="sidebar glass-panel" id="sidebar">
+        <div class="sidebar-header">
+            <i class="fa-solid fa-boxes-stacked logo-icon"></i>
+            <h2>StockSys</h2>
+            <button class="close-menu" id="closeMenuBtn"><i class="fa-solid fa-times"></i></button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="../html/dashboard.html"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+                <li><a href="../html/produtos.html"><i class="fa-solid fa-box"></i> Produtos</a></li>
+                <li><a href="../html/categorias.html"><i class="fa-solid fa-tags"></i> Categorias</a></li>
+                <li><a href="../html/fornecedores.html"><i class="fa-solid fa-truck-field"></i> Fornecedores</a></li>
+                <li class="active"><a href="../html/movimentacoes.html"><i class="fa-solid fa-arrow-right-arrow-left"></i> Movimentações</a></li>
+                <li><a href="../html/dashboard.html?acao=relatorio"><i class="fa-solid fa-file-invoice"></i> Relatórios</a></li>
+                <li><a href="../html/usuarios.html"><i class="fa-solid fa-users"></i> Usuários</a></li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <ul>
+                <li><a href="../html/login.html" class="logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sair</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="header">
+            <div class="header-title">
+                <button class="menu-toggle" id="menuToggleBtn"><i class="fa-solid fa-bars"></i></button>
+                <div>
+                    <h1>Movimentações de Estoque</h1>
+                    <p>Histórico completo de entradas e saídas</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <div class="search-box glass-panel">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="buscaMovimentacao" placeholder="Buscar produto ou motivo...">
+                </div>
+                <div class="user-profile">
+                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                    <span class="user-name">Administrador</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="table-container glass-panel">
+            <div class="section-header">
+                <h2>Histórico</h2>
+                <div class="table-actions">
+                    <div class="filters">
+                        <button class="filter-btn active" id="filtroTodas">Todas</button>
+                        <button class="filter-btn" id="filtroEntradas">Entradas</button>
+                        <button class="filter-btn" id="filtroSaidas">Saídas</button>
+                    </div>
+                    <button class="btn-primary" style="background:#10b981;" onclick="abrirModalMovimentacao('ENTRADA')"><i class="fa-solid fa-arrow-down"></i> Entrada</button>
+                    <button class="btn-primary" style="background:#ef4444;" onclick="abrirModalMovimentacao('SAIDA')"><i class="fa-solid fa-arrow-up"></i> Saída</button>
+                </div>
+            </div>
+
+            <div id="modalMovimentacao" class="modal" style="display: none;">
+                <div class="modal-conteudo">
+                    <h2 id="modalMovTitulo">Registrar Movimentação</h2>
+                    <form id="formProduto" onsubmit="registrarMovimentacao(event)">
+                        <div class="campo-full">
+                            <label for="movTipoSelect">Tipo de Movimentação</label>
+                            <select id="movTipoSelect" required>
+                                <option value="ENTRADA">ENTRADA</option>
+                                <option value="SAIDA">SAÍDA</option>
+                            </select>
+                        </div>
+                        <div class="campo-full">
+                            <label for="movProdutoSelect">Produto</label>
+                            <select id="movProdutoSelect" required>
+                                <option value="">Carregando produtos...</option>
+                            </select>
+                        </div>
+                        <div class="campo-full">
+                            <label for="movQuantidade">Quantidade</label>
+                            <input type="number" id="movQuantidade" min="1" required>
+                        </div>
+                        <div class="campo-full">
+                            <label for="movMotivo">Motivo / Descrição</label>
+                            <input type="text" id="movMotivo" maxlength="255" placeholder="Ex: Compra de fornecedor, Venda balcão..." required>
+                        </div>
+                        <div class="acoes-modal">
+                            <button type="button" onclick="fecharModalMovimentacao()">Cancelar</button>
+                            <button type="submit">Confirmar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cód</th>
+                            <th>Produto</th>
+                            <th>Tipo</th>
+                            <th>Quantidade</th>
+                            <th>Motivo</th>
+                            <th>Data / Hora</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaMovimentacoes">
+                        <tr><td colspan="6" style="text-align:center;">Carregando movimentações...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/movimentacoes.js"></script>
+</body>
+</html>

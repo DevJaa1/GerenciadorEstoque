@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockSys - Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+    <aside class="sidebar glass-panel" id="sidebar">
+        <div class="sidebar-header">
+            <i class="fa-solid fa-boxes-stacked logo-icon"></i>
+            <h2>StockSys</h2>
+            <button class="close-menu" id="closeMenuBtn"><i class="fa-solid fa-times"></i></button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <ul>
+                <li class="active"><a href="../html/dashboard.html"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+                <li><a href="../html/produtos.html"><i class="fa-solid fa-box"></i> Produtos</a></li>
+                <li><a href="../html/categorias.html"><i class="fa-solid fa-tags"></i> Categorias</a></li>
+                <li><a href="../html/fornecedores.html"><i class="fa-solid fa-truck-field"></i> Fornecedores</a></li>
+                <li><a href="../html/movimentacoes.html"><i class="fa-solid fa-arrow-right-arrow-left"></i> Movimentações</a></li>
+                <li><a href="#" onclick="abrirModalRelatorio(); return false;"><i class="fa-solid fa-file-invoice"></i> Relatórios</a></li>
+                <li><a href="../html/usuarios.html"><i class="fa-solid fa-users"></i> Usuários</a></li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <ul>
+                <li><a href="../html/login.html" class="logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sair</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="header">
+            <div class="header-title">
+                <button class="menu-toggle" id="menuToggleBtn"><i class="fa-solid fa-bars"></i></button>
+                <div>
+                    <h1>Dashboard</h1>
+                </div>
+            </div>
+            
+            <div class="header-actions">
+                <button class="notification-btn glass-panel" title="Alertas de Estoque" onclick="document.querySelector('.alerts-widget').scrollIntoView({behavior:'smooth'})">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="badge" id="alertBadge">0</span>
+                </button>
+                <div class="user-profile">
+                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                    <span class="user-name">Administrador</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="metrics-grid">
+            <div class="metric-card glass-panel">
+                <div class="card-icon"><i class="fa-solid fa-box-open"></i></div>
+                <div class="card-info">
+                    <h3 id="totalProdutos">0</h3>
+                    <p>Total de produtos</p>
+                    <small>Produtos cadastrados</small>
+                </div>
+            </div>
+            <div class="metric-card glass-panel">
+                <div class="card-icon"><i class="fa-solid fa-cubes"></i></div>
+                <div class="card-info">
+                    <h3 id="unidadesEstoque">0</h3>
+                    <p>Unidades em estoque</p>
+                    <small>Unidades disponíveis</small>
+                </div>
+            </div>
+            <div class="metric-card glass-panel warning">
+                <div class="card-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                <div class="card-info">
+                    <h3 id="estoqueBaixo">0</h3>
+                    <p>Estoque baixo</p>
+                    <small>Precisam de reposição</small>
+                </div>
+            </div>
+            <div class="metric-card glass-panel danger">
+                <div class="card-icon"><i class="fa-solid fa-circle-xmark"></i></div>
+                <div class="card-info">
+                    <h3 id="produtosEsgotados">0</h3>
+                    <p>Produtos esgotados</p>
+                    <small>Sem estoque</small>
+                </div>
+            </div>
+            <div class="metric-card glass-panel success">
+                <div class="card-icon"><i class="fa-solid fa-wallet"></i></div>
+                <div class="card-info">
+                    <h3 id="valorEstoque">R$ 0,00</h3>
+                    <p>Valor do estoque</p>
+                    <small>Valor estimado</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="table-container glass-panel">
+            <div class="section-header">
+                <h2>Produtos com estoque baixo</h2>
+                <button class="btn-primary">Ver todos</button>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Produto</th>
+                            <th>Categoria</th>
+                            <th>Atual</th>
+                            <th>Mínimo</th>
+                            <th>Status</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaEstoqueBaixo">
+                        <!-- Preenchido dinamicamente via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="bottom-grid">
+            <div class="widget glass-panel">
+                <h2>Últimas movimentações</h2>
+                <ul class="list-group" id="listaUltimasMovimentacoes">
+                    <li class="list-item" style="color: #64748b;">Carregando movimentações...</li>
+                </ul>
+            </div>
+
+            <div class="widget glass-panel">
+                <h2>Produtos com mais saídas</h2>
+                <ul class="ranking-list" id="rankingMaisSaidas">
+                    <li style="color: #64748b;">Carregando ranking...</li>
+                </ul>
+            </div>
+
+            <div class="widget-col">
+                <div class="widget glass-panel alerts-widget">
+                    <h2>Alertas</h2>
+                    <div id="alertsList" style="display: flex; flex-direction: column; gap: 10px; margin-top: 12px;">
+                        <span style="color: #64748b; font-size: 0.9rem;">Verificando níveis de estoque...</span>
+                    </div>
+                </div>
+
+                <div class="widget glass-panel actions-widget">
+                    <h2>Ações rápidas</h2>
+                    <div class="actions-grid">
+                        <button class="btn-action"><i class="fa-solid fa-plus"></i> Produto</button>
+                        <button class="btn-action"><i class="fa-solid fa-arrow-right-to-bracket"></i> Entrada</button>
+                        <button class="btn-action"><i class="fa-solid fa-arrow-right-from-bracket"></i> Saída</button>
+                        <button class="btn-action"><i class="fa-solid fa-file-invoice"></i> Relatório</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>

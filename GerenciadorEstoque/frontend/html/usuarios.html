@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockSys - Usuários</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/produtosstyle.css">
+</head>
+<body>
+    <aside class="sidebar glass-panel" id="sidebar">
+        <div class="sidebar-header">
+            <i class="fa-solid fa-boxes-stacked logo-icon"></i>
+            <h2>StockSys</h2>
+            <button class="close-menu" id="closeMenuBtn"><i class="fa-solid fa-times"></i></button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="../html/dashboard.html"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+                <li><a href="../html/produtos.html"><i class="fa-solid fa-box"></i> Produtos</a></li>
+                <li><a href="../html/categorias.html"><i class="fa-solid fa-tags"></i> Categorias</a></li>
+                <li><a href="../html/fornecedores.html"><i class="fa-solid fa-truck-field"></i> Fornecedores</a></li>
+                <li><a href="../html/movimentacoes.html"><i class="fa-solid fa-arrow-right-arrow-left"></i> Movimentações</a></li>
+                <li><a href="../html/dashboard.html?acao=relatorio"><i class="fa-solid fa-file-invoice"></i> Relatórios</a></li>
+                <li class="active"><a href="../html/usuarios.html"><i class="fa-solid fa-users"></i> Usuários</a></li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <ul>
+                <li><a href="../html/login.html" class="logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sair</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="header">
+            <div class="header-title">
+                <button class="menu-toggle" id="menuToggleBtn"><i class="fa-solid fa-bars"></i></button>
+                <div>
+                    <h1>Gerenciar Usuários</h1>
+                    <p>Consulte, cadastre e atualize acessos do sistema</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <div class="search-box glass-panel">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="buscaUsuario" placeholder="Buscar usuários...">
+                </div>
+                <div class="user-profile">
+                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                    <span class="user-name">Administrador</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="table-container glass-panel">
+            <div class="section-header">
+                <h2>Usuários Cadastrados</h2>
+                <div class="table-actions">
+                    <button class="btn-primary" onclick="abrirModalUsuario()"><i class="fa-solid fa-user-plus"></i> Novo Usuário</button>
+                </div>
+            </div>
+
+            <div id="modalUsuario" class="modal" style="display: none;">
+                <div class="modal-conteudo">
+                    <h2 id="modalUsuarioTitulo">Novo Usuário</h2>
+                    <form id="formProduto" onsubmit="salvarUsuario(event)">
+                        <div class="campo-full">
+                            <label for="usuNome">Nome Completo</label>
+                            <input type="text" id="usuNome" minlength="3" maxlength="100" required>
+                        </div>
+                        <div class="campo-full">
+                            <label for="usuUsuario">Usuário</label>
+                            <input type="text" id="usuUsuario" required>
+                        </div>
+                        <div class="campo-full">
+                            <label for="usuLogin">Login</label>
+                            <input type="text" id="usuLogin" required>
+                        </div>
+                        <div class="campo-full">
+                            <label for="usuEmail">E-mail</label>
+                            <input type="email" id="usuEmail" style="width:100%;padding:10px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;" required>
+                        </div>
+                        <div class="campo-full" id="grupoSenhaUsuario">
+                            <label for="usuSenha">Senha (mín. 8 caracteres)</label>
+                            <input type="password" id="usuSenha" minlength="8" style="width:100%;padding:10px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;">
+                        </div>
+                        <div class="checkbox-container">
+                            <input type="checkbox" id="usuAtiva" checked>
+                            <label for="usuAtiva">Conta ativa</label>
+                        </div>
+                        <div class="acoes-modal">
+                            <button type="button" onclick="fecharModalUsuario()">Cancelar</button>
+                            <button type="submit">Salvar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cód</th>
+                            <th>Nome</th>
+                            <th>Usuário</th>
+                            <th>Login</th>
+                            <th>E-mail</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaUsuarios">
+                        <tr><td colspan="7" style="text-align:center;">Carregando usuários...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/usuarios.js"></script>
+</body>
+</html>

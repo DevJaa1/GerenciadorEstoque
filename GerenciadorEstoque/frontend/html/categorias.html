@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockSys - Categorias</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/produtosstyle.css">
+</head>
+<body>
+    <aside class="sidebar glass-panel" id="sidebar">
+        <div class="sidebar-header">
+            <i class="fa-solid fa-boxes-stacked logo-icon"></i>
+            <h2>StockSys</h2>
+            <button class="close-menu" id="closeMenuBtn"><i class="fa-solid fa-times"></i></button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="../html/dashboard.html"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+                <li><a href="../html/produtos.html"><i class="fa-solid fa-box"></i> Produtos</a></li>
+                <li class="active"><a href="../html/categorias.html"><i class="fa-solid fa-tags"></i> Categorias</a></li>
+                <li><a href="../html/fornecedores.html"><i class="fa-solid fa-truck-field"></i> Fornecedores</a></li>
+                <li><a href="../html/movimentacoes.html"><i class="fa-solid fa-arrow-right-arrow-left"></i> Movimentações</a></li>
+                <li><a href="../html/dashboard.html?acao=relatorio"><i class="fa-solid fa-file-invoice"></i> Relatórios</a></li>
+                <li><a href="../html/usuarios.html"><i class="fa-solid fa-users"></i> Usuários</a></li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <ul>
+                <li><a href="../html/login.html" class="logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sair</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="header">
+            <div class="header-title">
+                <button class="menu-toggle" id="menuToggleBtn"><i class="fa-solid fa-bars"></i></button>
+                <div>
+                    <h1>Gerenciar Categorias</h1>
+                    <p>Organize os grupos de produtos do seu catálogo</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <div class="search-box glass-panel">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="buscaCategoria" placeholder="Buscar categorias...">
+                </div>
+                <div class="user-profile">
+                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                    <span class="user-name">Administrador</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="table-container glass-panel">
+            <div class="section-header">
+                <h2>Categorias Cadastradas</h2>
+                <div class="table-actions">
+                    <button class="btn-primary" onclick="abrirModalCategoria()"><i class="fa-solid fa-plus"></i> Nova Categoria</button>
+                </div>
+            </div>
+
+            <div id="modalCategoria" class="modal" style="display: none;">
+                <div class="modal-conteudo">
+                    <h2 id="modalCategoriaTitulo">Nova Categoria</h2>
+                    <form id="formProduto" onsubmit="salvarCategoria(event)">
+                        <div class="campo-full">
+                            <label for="nomeCategoria">Nome da Categoria</label>
+                            <input type="text" id="nomeCategoria" maxlength="100" required>
+                        </div>
+                        <div class="campo-full">
+                            <label for="descricaoCategoria">Descrição</label>
+                            <textarea id="descricaoCategoria" maxlength="255" required></textarea>
+                        </div>
+                        <div class="acoes-modal">
+                            <button type="button" onclick="fecharModalCategoria()">Cancelar</button>
+                            <button type="submit">Salvar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cód</th>
+                            <th>Categoria</th>
+                            <th>Descrição</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaCategorias">
+                        <tr><td colspan="4" style="text-align:center;">Carregando categorias...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/categorias.js"></script>
+</body>
+</html>
