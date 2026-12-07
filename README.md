@@ -1,13 +1,29 @@
 
-# 📦 GerenciadorEstoque
+# 📦 Gerenciador de Estoque 
 
 Sistema web de gerenciamento de estoque desenvolvido com Java e Spring Boot, utilizando arquitetura de microsserviços (Microservices Architecture).
-
-O projeto tem como objetivo oferecer uma solução flexível para empresas que necessitam controlar produtos, fornecedores, usuários e movimentações de estoque.
 
 ## 🎯 Objetivo do Projeto
 
 Desenvolver um sistema de gerenciamento de estoque com arquitetura distribuída, aplicando conceitos de engenharia de software, separação de responsabilidades, comunicação entre serviços e conteinerização.
+
+## 🏢 Contexto e Motivação do Projeto
+
+Este projeto foi desenvolvido com o objetivo de solucionar uma dor real identificada em uma empresa do ramo de farmácia veterinária, que enfrentava dificuldades no controle de estoque e no gerenciamento de seus produtos.
+
+Entre os principais problemas identificados estavam:
+
+- Dificuldade no controle de entrada e saída de produtos.
+- Falta de organização e visibilidade sobre a quantidade de produtos disponíveis em estoque.
+- Dificuldade em acompanhar as movimentações dos produtos.
+- Falta de controle eficiente das solicitações de reposição junto aos fornecedores.
+- Processos de reposição que dependiam de controles manuais, dificultando o acompanhamento das necessidades de compra.
+
+Diante desse cenário, surgiu a proposta de desenvolver um sistema web de gerenciamento de estoque, com o objetivo de centralizar essas operações, melhorar a organização das informações e proporcionar maior controle sobre os processos internos da empresa.
+
+A solução busca facilitar o acompanhamento das movimentações de estoque, o gerenciamento de produtos e fornecedores e o controle das necessidades de reposição, contribuindo para reduzir falhas operacionais e tornar os processos mais eficientes.
+
+Além de atender a uma necessidade real de negócio, o projeto também foi desenvolvido com foco na aplicação prática de conceitos de engenharia de software, arquitetura de microsserviços e desenvolvimento de sistemas distribuídos.
 
 ## 🏗️ Arquitetura do Sistema
 
