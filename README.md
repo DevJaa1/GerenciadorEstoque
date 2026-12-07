@@ -5,7 +5,7 @@ Sistema web de gerenciamento de estoque desenvolvido com Java e Spring Boot, uti
 
 ## 🎯 Objetivo do Projeto
 
-Desenvolver um sistema de gerenciamento de estoque com arquitetura distribuída, aplicando conceitos de engenharia de software, separação de responsabilidades, comunicação entre serviços e conteinerização.
+Desenvolvi um sistema de gerenciamento de estoque com arquitetura distribuída, aplicando conceitos de engenharia de software, separação de responsabilidades, comunicação entre serviços e conteinerização.
 
 ## 🏢 Contexto e Motivação do Projeto
 
