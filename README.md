@@ -6,8 +6,6 @@
 > 
 > Este projeto encontra-se atualmente em fase de **MVP**. O foco desta versão inicial é validar a arquitetura distribuída, a comunicação entre os microsserviços e o fluxo principal de controle de estoque. Novas funcionalidades, melhorias de resiliência e refinamentos estão sendo implementados de forma iterativa.
 
-Sistema web de gerenciamento de estoque desenvolvido com Java e Spring Boot, utilizando arquitetura de microsserviços (Microservices Architecture).
-
 ## 🎯 Objetivo do Projeto
 
 Desenvolvi um sistema de gerenciamento de estoque com arquitetura distribuída, aplicando conceitos de engenharia de software, separação de responsabilidades, comunicação entre serviços e conteinerização.
