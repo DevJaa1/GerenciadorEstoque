@@ -9,7 +9,7 @@ Desenvolver um sistema de gerenciamento de estoque com arquitetura distribuída,
 
 ## 🏢 Contexto e Motivação do Projeto
 
-Este projeto foi desenvolvido com o objetivo de solucionar uma dor real identificada em uma empresa do ramo de farmácia veterinária, que enfrentava dificuldades no controle de estoque e no gerenciamento de seus produtos.
+Este projeto foi desenvolvido com o objetivo de solucionar uma dor real identificada em uma empresa do ramo de farmácia veterinária na qual eu atuo atualmente, que enfrentava dificuldades no controle de estoque e no gerenciamento de seus produtos.
 
 Entre os principais problemas identificados estavam:
 
