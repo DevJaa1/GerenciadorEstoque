@@ -1,19 +1,27 @@
 package com.estoque.produto.service;
 
-import com.estoque.produto.entity.Categoria;
-import com.estoque.produto.repository.CategoriaRepositorio;
-import jakarta.transaction.Transactional;
+import java.util.List;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+
+import com.estoque.produto.entity.Categoria;
+import com.estoque.produto.entity.Produto;
+import com.estoque.produto.repository.CategoriaRepositorio;
+import com.estoque.produto.repository.ProdutoRepositorio;
+
+import jakarta.transaction.Transactional;
 
 @Service
 public class CategoriaService implements InterfaceCategoria {
 
     private final CategoriaRepositorio categoriaRepositorio;
+    private final ProdutoRepositorio produtoRepositorio;
 
-    public CategoriaService(CategoriaRepositorio categoriaRepositorio) {
+    public CategoriaService(CategoriaRepositorio categoriaRepositorio, ProdutoRepositorio produtoRepositorio) {
         this.categoriaRepositorio = categoriaRepositorio;
+        this.produtoRepositorio = produtoRepositorio;
     }
 
     @Override
@@ -45,8 +53,16 @@ public class CategoriaService implements InterfaceCategoria {
     }
 
     @Override
+    @Transactional
     public void deleteCategoryId(Long id) {
         Categoria catDel = findIdCategory(id);
+
+        List<Produto> produtosVinculados = produtoRepositorio.findByCategoriaId(id);
+        for (Produto p : produtosVinculados) {
+            p.setCategoria(null);
+        }
+        produtoRepositorio.saveAll(produtosVinculados);
+
         categoriaRepositorio.delete(catDel);
     }
 }

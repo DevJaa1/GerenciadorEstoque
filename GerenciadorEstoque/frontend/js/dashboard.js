@@ -325,14 +325,13 @@ function garantirEstilosModais() {
     style.textContent = `
     .modal {
         position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-        background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px);
+        background: rgba(15, 23, 42, 0.65);
         display: none; align-items: center; justify-content: center;
         z-index: 10000; padding: 16px; box-sizing: border-box;
     }
     .modal-conteudo {
         background: #ffffff; width: 100%; max-width: 520px; max-height: 90vh;
         overflow-y: auto; padding: 24px 28px; border-radius: 18px;
-        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2); border: 1px solid #e2e8f0;
         box-sizing: border-box; font-family: inherit;
     }
     .modal-conteudo.modal-lg { max-width: 860px; }
@@ -353,7 +352,7 @@ function garantirEstilosModais() {
         box-sizing: border-box;
     }
     .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-        outline: none; border-color: #4f46e5; background: #ffffff; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+        outline: none; border-color: #4f46e5; background: #ffffff; 
     }
     .form-group textarea { resize: vertical; min-height: 70px; }
     .checkbox-container { display: flex; align-items: center; gap: 8px; margin-top: 6px; }

@@ -76,8 +76,7 @@
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-color: rgba(15, 23, 42, 0.55); /* Fundo escuro suave */
-  backdrop-filter: blur(4px); /* Efeito de desfoque no fundo */
+  background-color: rgba(15, 23, 42, 0.72); /* Fundo escuro suave */
   display: flex;
   align-items: center;
   justify-content: center;

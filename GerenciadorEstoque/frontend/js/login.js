@@ -28,7 +28,7 @@ formulario.addEventListener("submit", async (evento) => {
             localStorage.setItem("usuarioLogado", JSON.stringify(usuarioLogado));
 
             alert(`Bem-vindo(a), ${usuarioLogado.nome}!`);
-            window.location.href = "dashboard.html";
+            window.location.href = "/frontend/html/dashboard.html";
         } else {
             const erroText = await resposta.text();
             console.error("Erro do servidor:", erroText);
