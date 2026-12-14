@@ -32,7 +32,6 @@ public class Usuario {
     private String login;
 
     @Column
-    @NotBlank(message = "Senha deve ser obrigatória")
     @Size(min = 8, max = 255)
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String senhausuario;

@@ -61,7 +61,7 @@ public class CategoriaService implements InterfaceCategoria {
         for (Produto p : produtosVinculados) {
             p.setCategoria(null);
         }
-        produtoRepositorio.saveAll(produtosVinculados);
+        produtoRepositorio.saveAllAndFlush(produtosVinculados);
 
         categoriaRepositorio.delete(catDel);
     }
